@@ -1,0 +1,33 @@
+### 3. `man_1_simple_shell`
+The manual page must be written in `roff` format. This is what the `man` command uses to display help. **Save this file exactly as `man_1_simple_shell`**.
+
+```roff
+.TH SIMPLE_SHELL 1 "DECEMBER 2025" "Omar Moustafa" "Simple Shell Manual"
+.SH NAME
+simple_shell \- Custom UNIX command interpreter
+.SH SYNOPSIS
+.B ./hsh
+.SH DESCRIPTION
+.B simple_shell
+is a command language interpreter that executes commands read from standard input or from a file.
+.PP
+The shell follows these steps:
+1. Displays a prompt and waits for user input.
+2. Parses the input into a command and its arguments.
+3. Checks if the command is a built-in.
+4. If not a built-in, it searches the PATH for the executable.
+5. Forks a child process and executes the command.
+6. Waits for the command to finish and repeats the loop.
+.SH BUILT-INS
+.IP "exit"
+Exits the shell.
+.IP "env"
+Prints the current environment variables.
+.SH OPTIONS
+The shell does not currently support any command-line options.
+.SH EXIT STATUS
+Returns the status of the last command executed. 0 for success, 127 if command not found.
+.SH AUTHOR
+Omar Moustafa
+.SH SEE ALSO
+sh(1), access(2), execve(2), fork(2), wait(2)
