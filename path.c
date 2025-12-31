@@ -29,6 +29,7 @@ char *get_path(char *command)
 	char *path_env, *path_copy, *dir, *full_path;
 	struct stat st;
 
+	/* If command contains a slash, treat as absolute path */
 	if (strchr(command, '/') != NULL)
 	{
 		if (stat(command, &st) == 0)
@@ -37,7 +38,7 @@ char *get_path(char *command)
 	}
 
 	path_env = get_env("PATH");
-	if (!path_env)
+	if (!path_env || strlen(path_env) == 0)
 		return (NULL);
 
 	path_copy = strdup(path_env);
@@ -45,6 +46,7 @@ char *get_path(char *command)
 
 	while (dir)
 	{
+		/* Allocate space for dir + / + command + null terminator */
 		full_path = malloc(strlen(dir) + strlen(command) + 2);
 		if (!full_path)
 		{
@@ -61,6 +63,7 @@ char *get_path(char *command)
 		free(full_path);
 		dir = strtok(NULL, ":");
 	}
+
 	free(path_copy);
 	return (NULL);
 }
